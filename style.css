@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: system-ui, sans-serif;
+  background: #ffe9f0;
+  color: #3a2530;
+  text-align: center;
+}
+
+.kamera {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #000;
+  transform: scaleX(-1); /* efek cermin */
+}
+
+#hitung {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 20px #000;
+  pointer-events: none;
+}
+
+.kontrol {
+  margin: 16px 0;
+}
+
+select, button, #unduh {
+  font-size: 16px;
+  padding: 10px 18px;
+  margin: 4px;
+  border: none;
+  border-radius: 999px;
+}
+
+button, #unduh {
+  display: inline-block;
+  background: #e0457b;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+#hasil {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 16px auto;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+[hidden] {
+  display: none !important;
+}

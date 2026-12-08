@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photobooth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>📸 Photobooth</h1>
+
+  <div class="kamera">
+    <video id="video" autoplay playsinline muted></video>
+    <div id="hitung"></div>
+  </div>
+
+  <div class="kontrol">
+    <select id="filter">
+      <option value="none">Normal</option>
+      <option value="grayscale(1)">Hitam Putih</option>
+      <option value="sepia(0.8)">Sepia</option>
+      <option value="saturate(1.8)">Cerah</option>
+    </select>
+    <button id="mulai" disabled>Mulai Foto</button>
+  </div>
+
+  <p id="pesan"></p>
+
+  <canvas id="hasil" hidden></canvas>
+  <a id="unduh" download="photobooth.png" hidden>⬇️ Unduh Foto</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
