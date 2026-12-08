@@ -10,15 +10,24 @@ const JUMLAH_FOTO = 3;
 const LEBAR = 640;
 const TINGGI = 480;
 const JARAK = 20;
-const bingkai = new Image();
-bingkai.src = 'bingkai.png';
+
+const pilihBingkai = document.getElementById('pilihBingkai');
+
+// Muat semua bingkai yang ada di menu
+const daftarBingkai = {};
+for (const opsi of pilihBingkai.options) {
+  daftarBingkai[opsi.value] = new Image();
+  daftarBingkai[opsi.value].src = opsi.value;
+}
+let fotoTerakhir = [];
+
 const tunggu = (ms) => new Promise((selesai) => setTimeout(selesai, ms));
 
 // 1. Nyalakan kamera
 async function nyalakanKamera() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
-      video: { width: 1280, height: 960 },
+      video: true,
       audio: false
     });
     video.srcObject = stream;
@@ -67,7 +76,10 @@ function buatStrip(daftarFoto) {
     ctx.drawImage(foto, JARAK, JARAK + i * (TINGGI + JARAK));
   });
 
-    if (bingkai.complete && bingkai.naturalWidth > 0) {
+  const bingkai = daftarBingkai[pilihBingkai.value];
+
+  // Bingkai digambar terakhir agar berada di atas foto
+  if (bingkai.naturalWidth > 0) {
     ctx.drawImage(bingkai, 0, 0, hasil.width, hasil.height);
   }
 
@@ -93,10 +105,18 @@ tombol.addEventListener('click', async () => {
     await tunggu(500);
   }
 
+  fotoTerakhir = daftarFoto;
   buatStrip(daftarFoto);
-  pesan.textContent = 'Selesai! 🎉';
+  pesan.textContent = daftarBingkai[pilihBingkai.value].naturalWidth > 0
+    ? 'Selesai! 🎉'
+    : 'Foto jadi, tapi file bingkai tidak ditemukan';
   tombol.disabled = false;
   pilihFilter.disabled = false;
+});
+
+// 6. Ganti bingkai tanpa foto ulang
+pilihBingkai.addEventListener('change', () => {
+  if (fotoTerakhir.length > 0 && !tombol.disabled) buatStrip(fotoTerakhir);
 });
 
 nyalakanKamera();
